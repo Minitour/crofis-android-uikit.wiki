@@ -104,6 +104,7 @@ public static final class ActivityBuilder{
          * @param ratio is one of the following numbers: {0,1,2,3} where:
          *              0 = 1:1 ratio
          *              1 = 2:1 ratio
+         *              2 = 4:3 ratio
          *              3 = 16:9 ratio
          * @return The ActivityBuilder that we are building
          */
