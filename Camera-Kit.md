@@ -215,7 +215,11 @@ Note that you cannot use custom aspect ratio for cropping without the Activity B
 ```
 
 ###Get Result from Camera
-If you wish to get the path of the image you must include these:
+If you wish to get the path of the image you must set these flags:
+```java
+    SAVE_FILE_TO_STORAGE      = true
+    RETURN_DATA_AS_BYTE_ARRAY = false
+```
 - In Activity Builder:
 ```java
     CameraActivity.activity()
