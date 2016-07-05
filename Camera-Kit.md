@@ -28,7 +28,8 @@ import net.crofis.ui.camera.SquareCameraActivity;
 Using the static method ```activity()``` which exists in both classes: CameraActivity, SquareCameraActivity
 The method will return an object of type ActivityBuilder, note that there are two ActivityBuilder classes: ```CameraActivity.ActivityBuilder``` and ```SquareCameraActivity.ActivityBuilder``` which are both static and 
 
-**CameraActivity.ActivityBuilder public methods:**
+**ActivityBuilder public methods:**
+Note that '''SquareCameraActivity.ActivityBuilder``` class does not have the ```showZoomBar(boolean flag);``` method.
 ```java
 public static final class ActivityBuilder{
         /**
@@ -56,6 +57,17 @@ public static final class ActivityBuilder{
          * @return The ActivityBuilder that we are building
          */
         public ActivityBuilder allowZoomGesture(boolean flag);
+
+        /**
+         * SHOW_ZOOM_SEEKBAR is set to true by default - exclusive to CameraActivity only.
+         * This will only have an impact if ALLOW_ZOOM_GESTURE is set to true.
+         * When using the pinch gesture to zoom, if the flag is set to true, a Seek Bar will appear.
+         * When dragging the "seek bar" the camera will zoom in and out according to the percentage.
+         *
+         * @param flag Set this to false if you don't want the seekbar to appear when using the pinch gesture.
+         * @return The ActivityBuilder that we are building
+         */
+        public ActivityBuilder showZoomBar(boolean flag);
 
          /**
          * ALLOW_ROTATION_ANIMATION is true by default. This will have an effect only if ALLOW_ORIENTATION_CHANGE is also set to true.
@@ -151,6 +163,13 @@ public static final class ActivityBuilder{
          */
         public void start(Activity context);
 
+        /**
+         * This method should be used where you do not have an activity to pass to .start() method.
+         *
+         * @param context The Application context.
+         * @return Will return the intent that was built using the parameters that were passed. Calling this method
+         * directly will return an intent with the default settings.
+         */
         public Intent getIntent(Context context);
 }
 ```
