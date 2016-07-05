@@ -29,7 +29,7 @@ Using the static method ```activity()``` which exists in both classes: CameraAct
 The method will return an object of type ActivityBuilder, note that there are two ActivityBuilder classes: ```CameraActivity.ActivityBuilder``` and ```SquareCameraActivity.ActivityBuilder``` which are both static and 
 
 **ActivityBuilder public methods:**
-Note that '''SquareCameraActivity.ActivityBuilder``` class does not have the ```showZoomBar(boolean flag);``` method.
+Note that ```SquareCameraActivity.ActivityBuilder``` class does not have the ```showZoomBar(boolean flag);``` method.
 ```java
 public static final class ActivityBuilder{
         /**
