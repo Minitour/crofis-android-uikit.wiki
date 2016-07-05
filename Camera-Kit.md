@@ -1,9 +1,6 @@
-Camera Kit
-------
+###Basic Initialization:
 
-####Basic Initialization:
-
-#####Normal Camera:
+####Normal Camera:
 
 ```java
 import net.crofis.ui.camera.CameraActivity;
@@ -12,7 +9,7 @@ import net.crofis.ui.camera.CameraActivity;
     CameraActivity.activity().start(this);
 ```
 
-#####Square Camera:
+####Square Camera:
 
 ```java
 import net.crofis.ui.camera.SquareCameraActivity;
@@ -22,13 +19,14 @@ import net.crofis.ui.camera.SquareCameraActivity;
 ```
 
 
-####Advanced Initialization:
+###Advanced Initialization:
 
-#####Using Activity Builder *(Recommended)*
+####- Using Activity Builder *(Recommended)*
 Using the static method ```activity()``` which exists in both classes: CameraActivity, SquareCameraActivity
 The method will return an object of type ActivityBuilder, note that there are two ActivityBuilder classes: ```CameraActivity.ActivityBuilder``` and ```SquareCameraActivity.ActivityBuilder``` which are both static and 
 
 **ActivityBuilder public methods:**
+
 Note that ```SquareCameraActivity.ActivityBuilder``` class does not have the ```showZoomBar(boolean flag);``` method.
 ```java
 public static final class ActivityBuilder{
@@ -174,15 +172,16 @@ public static final class ActivityBuilder{
 }
 ```
 
-
+####- Using Intent Builder:
 I recommend using the Activity Builder class however if you wish to create your own intent you can do so using these flags:
+
 ```java
     public static final String FLAG_ALLOW_ORIENTATION_CHANGE = "ALLOW_ORIENTATION_CHANGE";
     public static final String FLAG_SET_CROP_ASPECT_RATIO = "CROP_ASPECT_RATIO";
     public static final String FLAG_SET_CROP_OPTIONAL = "SET_CROP_OPTIONAL";
     public static final String FLAG_DISPLAY_FLASH_TOGGLE = "DISPLAY_FLASH_TOGGLE";
     public static final String FLAG_DISPLAY_SWITCH_CAM = "DISPLAY_SWITCH_CAM";
-    public static final String FLAG_SHOW_ZOOM_SEEKBAR = "SHOW_ZOOM_SEEKBAR";
+    public static final String FLAG_SHOW_ZOOM_SEEKBAR = "SHOW_ZOOM_SEEKBAR";//Exclusive to CameraActivity
     public static final String FLAG_ALLOW_ZOOM_GESTURE = "ALLOW_ZOOM_GESTURE";
     public static final String FLAG_ALLOW_ROTATION_ANIMATION = "ALLOW_ROTATION_ANIMATION";
     public static final String FLAG_LOAD_CAM = "LOAD_CAMERA";
@@ -201,21 +200,21 @@ Note that you cannot use custom aspect ratio for cropping without the Activity B
 
 #####Example Usage
 ```java
-            Intent intent = new Intent(context, SquareCameraActivity.class);
-            intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ORIENTATION_CHANGE,true);
-            intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_ASPECT_RATIO ,SquareCameraActivity.CROP_RATIO_1_1);
-            intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_OPTIONAL ,true);
-            intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_FLASH_TOGGLE ,true);
-            intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_SWITCH_CAM ,true);
-            intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ZOOM_GESTURE ,false);
-            intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ROTATION_ANIMATION ,true);
-            intent.putExtra(SquareCameraActivity.FLAG_LOAD_CAM ,0);
-            intent.putExtra(SquareCameraActivity.FLAG_SAVE_TO_STORAGE ,true);
-            intent.putExtra(SquareCameraActivity.RETURN_DATA_AS_BYTE_ARRAY,true);
-            startActivityForResult(intent, SquareCameraActivity.REQUEST_CODE);
+     Intent intent = new Intent(context, SquareCameraActivity.class);
+     intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ORIENTATION_CHANGE,true);
+     intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_ASPECT_RATIO ,SquareCameraActivity.CROP_RATIO_1_1);
+     intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_OPTIONAL ,true);
+     intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_FLASH_TOGGLE ,true);
+     intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_SWITCH_CAM ,true);
+     intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ZOOM_GESTURE ,false);
+     intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ROTATION_ANIMATION ,true);
+     intent.putExtra(SquareCameraActivity.FLAG_LOAD_CAM ,0);
+     intent.putExtra(SquareCameraActivity.FLAG_SAVE_TO_STORAGE ,true);
+     intent.putExtra(SquareCameraActivity.RETURN_DATA_AS_BYTE_ARRAY,true);
+     startActivityForResult(intent, SquareCameraActivity.REQUEST_CODE);
 ```
 
-####Get Result from Camera
+###Get Result from Camera
 If you wish to get the path of the image you must include these:
 - In Activity Builder:
 ```java
@@ -241,7 +240,7 @@ Or
 ```
 
 
-####onActivityResult
+###onActivityResult
 Notice that getting the image as a byte array driectly from the result intent will have an impact of the image quality, since the bitmap is reduced in size to fit in the intent object. If you wish to get the full image take a look at the code above that shows you how to fetch the photo's URI path.
 ```java
     @Override
