@@ -177,6 +177,7 @@ public static final class ActivityBuilder{
 
 I recommend using the Activity Builder class however if you wish to create your own intent you can do so using these flags:
 ```java
+    public static final String FLAG_ALLOW_ORIENTATION_CHANGE = "ALLOW_ORIENTATION_CHANGE";
     public static final String FLAG_SET_CROP_ASPECT_RATIO = "CROP_ASPECT_RATIO";
     public static final String FLAG_SET_CROP_OPTIONAL = "SET_CROP_OPTIONAL";
     public static final String FLAG_DISPLAY_FLASH_TOGGLE = "DISPLAY_FLASH_TOGGLE";
@@ -200,13 +201,18 @@ Note that you cannot use custom aspect ratio for cropping without the Activity B
 
 #####Example Usage
 ```java
-    Intent intent = new Intent(this, SquareCameraActivity.class);
-    intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_FLASH_TOGGLE,false);
-    intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_SWITCH_CAM,false);
-    intent.putExtra(SquareCameraActivity.FLAG_SAVE_TO_STORAGE,true);
-    intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_OPTIONAL, true);
-    intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_ASPECT_RATIO, SquareCameraActivity.CROP_RATIO_1_1);
-    startActivityForResult(intent, SquareCameraActivity.REQUEST_CODE);
+            Intent intent = new Intent(context, SquareCameraActivity.class);
+            intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ORIENTATION_CHANGE,true);
+            intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_ASPECT_RATIO ,SquareCameraActivity.CROP_RATIO_1_1);
+            intent.putExtra(SquareCameraActivity.FLAG_SET_CROP_OPTIONAL ,true);
+            intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_FLASH_TOGGLE ,true);
+            intent.putExtra(SquareCameraActivity.FLAG_DISPLAY_SWITCH_CAM ,true);
+            intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ZOOM_GESTURE ,false);
+            intent.putExtra(SquareCameraActivity.FLAG_ALLOW_ROTATION_ANIMATION ,true);
+            intent.putExtra(SquareCameraActivity.FLAG_LOAD_CAM ,0);
+            intent.putExtra(SquareCameraActivity.FLAG_SAVE_TO_STORAGE ,true);
+            intent.putExtra(SquareCameraActivity.RETURN_DATA_AS_BYTE_ARRAY,true);
+            startActivityForResult(intent, SquareCameraActivity.REQUEST_CODE);
 ```
 
 ####Get Result from Camera
