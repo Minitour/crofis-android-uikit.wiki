@@ -2,6 +2,8 @@
 
 ####Normal Camera:
 
+<img src="https://raw.githubusercontent.com/Minitour/crofis-android-uikit/master/screenshots/device-2016-07-04-224046.png"  height="400" />
+
 ```java
 import net.crofis.ui.camera.CameraActivity;
 ```
@@ -10,6 +12,8 @@ import net.crofis.ui.camera.CameraActivity;
 ```
 
 ####Square Camera:
+
+<img src="https://raw.githubusercontent.com/Minitour/crofis-android-uikit/master/screenshots/device-2016-07-04-224311.png"  height="400" />
 
 ```java
 import net.crofis.ui.camera.SquareCameraActivity;
