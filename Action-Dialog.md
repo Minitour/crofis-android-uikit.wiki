@@ -3,7 +3,7 @@ This dialog was inspired by the iOS [UIAlertController](https://developer.apple.
 
 
 
-<img src="https://raw.githubusercontent.com/Minitour/crofis-android-uikit/master/screenshots/device-2016-07-05-225154.png" data-canonical-src="https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png"  height="400" />
+<img src="https://raw.githubusercontent.com/Minitour/crofis-android-uikit/master/screenshots/device-2016-07-05-225154.png"  height="400" />
 
 ####**AlertDialog.java class:**
 ```java
